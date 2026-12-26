@@ -1,26 +1,22 @@
 import { Upload } from "lucide-react";
 
-function Header({filename}){
-    return (
-        <header className="header">
-            <div>
-                <h1>Business Intelligence</h1>
+function Header({ filename, onNewUpload }) {
+  return (
+    <header className="header">
+      <div>
+        <h1>Business Intelligence</h1>
 
-                {
-                    filename && (
-                        <p>
-                            Analyzing: {filename}
-                        </p>
-                    )
-                }
-            </div>
+        {filename && <p>Analyzing: {filename}</p>}
+      </div>
 
-            <button>
-                <Upload size={18}/>
-                Upload Dataset
-            </button>
-        </header>
-    )
+      {onNewUpload && (
+        <button type="button" onClick={onNewUpload}>
+          <Upload size={18} />
+          Upload New Dataset
+        </button>
+      )}
+    </header>
+  );
 }
 
 export default Header;
