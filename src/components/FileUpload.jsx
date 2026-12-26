@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Upload } from "lucide-react";
-import { uploadDataset } from "../services/api";
+import { getErrorMessage, uploadDataset } from "../services/api";
 
 function FileUpload({ onUploadSuccess }) {
   const [loading, setLoading] = useState(false);
@@ -24,8 +24,7 @@ function FileUpload({ onUploadSuccess }) {
       console.error(err);
 
       setError(
-        err.response?.data?.detail ||
-        "Failed to upload dataset."
+        getErrorMessage(err, "Failed to upload dataset.")
       );
     } finally {
       setLoading(false);

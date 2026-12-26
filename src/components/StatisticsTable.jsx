@@ -1,5 +1,12 @@
+const formatNumber = (value) =>
+  typeof value === "number" ? value.toFixed(2) : "–";
+
 function StatisticsTable({ statistics }) {
-  const columns = Object.keys(statistics);
+  const columns = Object.keys(statistics || {});
+
+  if (columns.length === 0) {
+    return null;
+  }
 
   return (
     <div>
@@ -24,11 +31,11 @@ function StatisticsTable({ statistics }) {
             return (
               <tr key={column}>
                 <td>{column}</td>
-                <td>{stats.mean.toFixed(2)}</td>
-                <td>{stats.median.toFixed(2)}</td>
-                <td>{stats.std.toFixed(2)}</td>
-                <td>{stats.min}</td>
-                <td>{stats.max}</td>
+                <td>{formatNumber(stats.mean)}</td>
+                <td>{formatNumber(stats.median)}</td>
+                <td>{formatNumber(stats.std)}</td>
+                <td>{formatNumber(stats.min)}</td>
+                <td>{formatNumber(stats.max)}</td>
               </tr>
             );
           })}

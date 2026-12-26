@@ -1,16 +1,52 @@
-# React + Vite
+# AI Data Analyst – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React dashboard for the AI Data Analyst and Business Intelligence agent. Upload a
+CSV or Excel file to see an automatic analysis (row and column counts, data
+quality, outliers, numerical statistics, category distribution), then ask the AI
+analyst questions about your data in the chat.
 
-Currently, two official plugins are available:
+It talks to the FastAPI backend in the
+[ai-data-analyst-backend](https://github.com/saikatwebdev/ai-data-analyst-backend) repo,
+so start that first.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + Vite
+- Axios for API calls
+- Recharts for charts
+- lucide-react for icons
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+You need Node.js 20+ and the backend running on http://localhost:8000.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Optional: point at a different backend
+cp .env.example .env
+# then edit VITE_API_URL in .env
+
+# 3. Start the dev server on http://localhost:5173
+npm run dev
+```
+
+Other scripts:
+
+- `npm run build` builds for production into `dist/`
+- `npm run preview` serves the production build
+- `npm run lint` runs ESLint
+
+## How it works
+
+- `src/pages/Dashboard.jsx` holds the page. After an upload it remembers the
+  dataset id in the browser, so a page reload reopens the same dataset.
+- `src/services/api.js` calls the backend: `POST /datasets/upload`,
+  `GET /datasets/{id}` and `POST /chat/`.
+- `src/components/ChatPanel.jsx` is the AI analyst chat. It sends the earlier
+  messages with each question, so follow-up questions work.
+- "Upload New Dataset" in the header starts over with another file.
+
+If the page says it can't reach the backend, check that the backend is running
+and that its `FRONTEND_ORIGINS` setting includes the address you opened the app at.
