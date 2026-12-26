@@ -39,15 +39,15 @@ function Dashboard() {
       {analysis && (
         <>
           <DatasetOverview analysis={analysis} />
+
+          <StatisticsTable statistics={analysis.statistics} />
+
+          <CategoryChart data={categoryData} />
           <div className="dashboard-grid">
             <DataQuality profile={analysis.profile} />
 
             <OutlierSummary outliers={analysis.outliers} />
           </div>
-
-          <StatisticsTable statistics={analysis.statistics} />
-
-          <CategoryChart data={categoryData} />
         </>
       )}
     </DashboardLayout>
